@@ -2,136 +2,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CS2 Matchmaking</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launching CS2</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background:
-        radial-gradient(circle at top, #26313b, #101419 65%);
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(rgba(8, 12, 18, .88), rgba(8, 12, 18, .96)),
+                url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920");
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 24px;
+        }
 
-    .container {
-      width: 100%;
-      max-width: 440px;
-      text-align: center;
-    }
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 42px 32px;
+            background: rgba(20, 25, 34, .94);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 25px 80px rgba(0,0,0,.5);
+        }
 
-    .logo {
-      font-size: 52px;
-      margin-bottom: 12px;
-    }
+        .logo {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
 
-    h1 {
-      font-size: 34px;
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-    }
+        h1 {
+            font-size: 27px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
 
-    .subtitle {
-      color: #aab4bd;
-      margin-bottom: 36px;
-      font-size: 15px;
-    }
+        .subtitle {
+            color: #9ca3af;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
 
-    .button {
-      display: block;
-      width: 100%;
-      padding: 19px;
-      margin: 16px 0;
-      border-radius: 10px;
-      border: none;
-      text-decoration: none;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
-    }
+        .loader {
+            width: 42px;
+            height: 42px;
+            border: 4px solid #333b48;
+            border-top-color: #f59e0b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 22px;
+        }
 
-    .button:hover {
-      transform: translateY(-2px);
-      opacity: 0.9;
-    }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
 
-    .discord {
-      background: #5865F2;
-      color: white;
-    }
+        .launch-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: #f59e0b;
+            color: #111827;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 9px;
+            margin: 22px 0 14px;
+            transition: .2s;
+        }
 
-    .steam {
-      background: #e8a33a;
-      color: #111;
-    }
+        .launch-btn:hover {
+            background: #fbbf24;
+            transform: translateY(-2px);
+        }
 
-    .note {
-      margin-top: 30px;
-      color: #7f8b96;
-      font-size: 12px;
-    }
-  </style>
+        .fallback {
+            display: none;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #6b7280;
+            font-size: 11px;
+        }
+
+        .status {
+            color: #fbbf24;
+            font-size: 13px;
+        }
+    </style>
 </head>
 
 <body>
 
-  <main class="container">
+<div class="container">
 
     <div class="logo">🎮</div>
 
-    <h1>CS2 MATCHMAKING</h1>
+    <h1>LAUNCHING CS2</h1>
 
     <p class="subtitle">
-      Your squad is waiting. Get in the game.
+        Getting your game ready.<br>
+        Connecting you to Counter-Strike 2...
     </p>
 
-    <a id="discordButton"
-       class="button discord"
-       href="#">
-       🎧 JOIN DISCORD VOICE
-    </a>
+    <div class="loader"></div>
 
-    <a class="button steam"
-       href="steam://rungameid/730">
-       🔫 LAUNCH COUNTER-STRIKE 2
-    </a>
-
-    <p class="note">
-      Make sure Discord and Steam are installed.
+    <p class="status" id="status">
+        Opening Steam...
     </p>
 
-  </main>
+    <div class="fallback" id="fallback">
 
-  <script>
-    const params = new URLSearchParams(
-      window.location.search
-    );
+        <h2 style="margin-top:25px; font-size:19px;">
+            You're almost ready!
+        </h2>
 
-    const guildId = params.get("g");
-    const voiceId = params.get("v");
+        <p class="subtitle" style="margin:12px 0 0;">
+            Your browser couldn't close automatically.
+            No worries — CS2 should be launching in Steam.
+        </p>
 
-    const discordButton =
-      document.getElementById("discordButton");
+        <a class="launch-btn"
+           href="steam://rungameid/730">
+            🚀 LAUNCH COUNTER-STRIKE 2
+        </a>
 
-    if (guildId && voiceId) {
-      discordButton.href =
-        `https://discord.com/channels/${guildId}/${voiceId}`;
-    } else {
-      discordButton.href =
-        "https://discord.com/app";
-    }
-  </script>
+        <p class="subtitle" style="margin-bottom:0;">
+            Once Steam opens, you can safely close this tab.
+            See you in the server!
+        </p>
+
+    </div>
+
+    <div class="footer">
+        COMMUNITY CS2 LAUNCHER · POWERED BY STEAM
+    </div>
+
+</div>
+
+<script>
+    const status = document.getElementById('status');
+    const fallback = document.getElementById('fallback');
+
+    // Attempt to launch CS2
+    window.location.href = 'steam://rungameid/730';
+
+    // Time to open, then closing the tab
+    setTimeout(() => {
+
+        status.innerText = 'CS2 launch request sent!';
+
+        window.close();
+
+        // If the browser refuses to close, show fallback
+        setTimeout(() => {
+            fallback.style.display = 'block';
+            status.innerText = 'Your game should be opening!';
+        }, 500);
+
+    }, 1800);
+</script>
 
 </body>
 </html>
