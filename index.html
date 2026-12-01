@@ -1,36 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Joining CS2...</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #1e1f22; color: #fff; display: flex; height: 100vh; align-items: center; justify-content: center; text-align: center; }
-    a { color: #5865F2; font-weight: bold; }
-  </style>
-</head>
-<body>
-  <div>
-    <h2>Joining Voice Channel & Launching CS2...</h2>
-    <p>You can close this tab once Steam and Discord open.</p>
-    <p>
-      <a id="vc" href="#">Join VC</a> &bull;
-      <a href="steam://rungameid/730">Launch CS2</a>
-    </p>
-  </div>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const guild = params.get('g');
-    const vc = params.get('v');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join CS2 Lobby</title>
 
-    if (guild && vc) {
-      const discordUrl = `discord://discord.com/channels/${guild}/${vc}`;
-      document.getElementById('vc').href = discordUrl;
-      window.location.href = discordUrl;
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #1e1f22;
+      color: white;
+      font-family: system-ui, sans-serif;
     }
 
-    setTimeout(() => {
-      window.location.href = "steam://rungameid/730";
-    }, 500);
+    .container {
+      text-align: center;
+      padding: 30px;
+      max-width: 420px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #b5bac1;
+      margin-bottom: 25px;
+    }
+
+    .button {
+      display: block;
+      padding: 15px 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .discord {
+      background: #5865F2;
+    }
+
+    .steam {
+      background: #171a21;
+      border: 1px solid #66c0f4;
+    }
+
+    .button:hover {
+      opacity: 0.85;
+    }
+
+    .disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    #status {
+      font-size: 13px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>CS2 Lobby</h1>
+
+    <p>
+      Your friends are waiting!
+      Join the Discord voice channel and launch CS2.
+    </p>
+
+    <a id="discordButton"
+       class="button discord disabled"
+       href="#">
+      Join Discord Voice Channel
+    </a>
+
+    <a class="button steam"
+       href="steam://rungameid/730">
+      Launch Counter-Strike 2
+    </a>
+
+    <div id="status">Loading lobby information...</div>
+
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const guildId = params.get("g");
+    const channelId = params.get("v");
+
+    const discordButton = document.getElementById("discordButton");
+    const status = document.getElementById("status");
+
+    if (guildId && channelId) {
+      // Open the specific Discord server and voice channel.
+      discordButton.href =
+        `https://discord.com/channels/${encodeURIComponent(guildId)}/${encodeURIComponent(channelId)}`;
+
+      discordButton.classList.remove("disabled");
+
+      status.textContent =
+        "Step 1: Join Discord. Step 2: Launch CS2 through Steam.";
+    } else {
+      status.textContent =
+        "Invalid lobby link. Please use the link provided by your Discord bot.";
+    }
   </script>
 </body>
 </html>
