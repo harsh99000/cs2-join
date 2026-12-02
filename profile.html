@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opening Steam Profile...</title>
+    <style>
+        body {
+            background: #0b0e14;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        a { color: #f59e0b; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div>
+        <p>Opening your Steam Profile in the Steam App...</p>
+        <p style="font-size: 13px; color: #9ca3af; margin-top: 8px;">
+            Right-click your profile &rarr; <b>Copy Page URL</b> &rarr; paste it in Discord.<br><br>
+            Didn't open? <a href="steam://url/SteamIDMyProfile">Click here</a> or open <a href="https://steamcommunity.com" target="_blank">in browser</a>.
+        </p>
+    </div>
+
+    <script>
+        window.location.href = 'steam://url/SteamIDMyProfile';
+        setTimeout(() => {
+            window.close();
+        }, 1500);
+    </script>
+</body>
+</html>
