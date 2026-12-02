@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Launching CS2</title>
+    <title>Launching Game...</title>
 
     <style>
         * {
@@ -110,13 +109,13 @@
 
 <div class="container">
 
-    <div class="logo">🎮</div>
+    <div class="logo" id="game-logo">🎮</div>
 
-    <h1>LAUNCHING CS2</h1>
+    <h1 id="game-heading">LAUNCHING GAME</h1>
 
-    <p class="subtitle">
+    <p class="subtitle" id="game-subtitle">
         Getting your game ready.<br>
-        Connecting you to Counter-Strike 2...
+        Connecting you via Steam...
     </p>
 
     <div class="loader"></div>
@@ -131,14 +130,13 @@
             You're almost ready!
         </h2>
 
-        <p class="subtitle" style="margin:12px 0 0;">
+        <p class="subtitle" id="fallback-text" style="margin:12px 0 0;">
             Your browser couldn't close automatically.
-            No worries — CS2 should be launching in Steam.
+            No worries — your game should be launching in Steam.
         </p>
 
-        <a class="launch-btn"
-           href="steam://rungameid/730">
-            🚀 LAUNCH COUNTER-STRIKE 2
+        <a class="launch-btn" id="fallback-btn" href="steam://rungameid/730">
+            🚀 LAUNCH GAME
         </a>
 
         <p class="subtitle" style="margin-bottom:0;">
@@ -148,24 +146,57 @@
 
     </div>
 
-    <div class="footer">
-        COMMUNITY CS2 LAUNCHER · POWERED BY STEAM
+    <div class="footer" id="footer-text">
+        COMMUNITY GAME LAUNCHER
     </div>
 
 </div>
 
 <script>
+    const GAMES = {
+        cs2: {
+            appId: '730',
+            logo: '🎮',
+            heading: 'LAUNCHING CS2',
+            fullName: 'Counter-Strike 2',
+            shortName: 'CS2'
+        },
+        wildlands: {
+            appId: '460930',
+            logo: '🪖',
+            heading: 'LAUNCHING WILDLANDS',
+            fullName: "Tom Clancy's Ghost Recon Wildlands",
+            shortName: 'Wildlands'
+        }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const gameKey = (params.get('game') || 'cs2').toLowerCase();
+    const selected = GAMES[gameKey] || GAMES.cs2;
+    const steamUrl = `steam://rungameid/${selected.appId}`;
+
+    // Update page branding for the selected game
+    document.title = `Launching ${selected.shortName}`;
+    document.getElementById('game-logo').innerText = selected.logo;
+    document.getElementById('game-heading').innerText = selected.heading;
+    document.getElementById('game-subtitle').innerHTML =
+        `Getting your game ready.<br>Connecting you to ${selected.fullName}...`;
+    document.getElementById('fallback-text').innerText =
+        `Your browser couldn't close automatically. No worries — ${selected.shortName} should be launching in Steam.`;
+    document.getElementById('fallback-btn').href = steamUrl;
+    document.getElementById('fallback-btn').innerText = `🚀 LAUNCH ${selected.fullName.toUpperCase()}`;
+    document.getElementById('footer-text').innerText =
+        `COMMUNITY ${selected.shortName.toUpperCase()} LAUNCHER `;
+
     const status = document.getElementById('status');
     const fallback = document.getElementById('fallback');
 
-    // Attempt to launch CS2
-    window.location.href = 'steam://rungameid/730';
+    // Attempt to launch via Steam
+    window.location.href = steamUrl;
 
-    // Time to open, then closing the tab
+    // Give Steam time to open, then try closing the tab
     setTimeout(() => {
-
-        status.innerText = 'CS2 launch request sent!';
-
+        status.innerText = `${selected.shortName} launch request sent!`;
         window.close();
 
         // If the browser refuses to close, show fallback
@@ -173,7 +204,6 @@
             fallback.style.display = 'block';
             status.innerText = 'Your game should be opening!';
         }, 500);
-
     }, 1800);
 </script>
 
